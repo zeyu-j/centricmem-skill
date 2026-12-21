@@ -1,12 +1,9 @@
 # Changelog
 
+## 1.0.52
 
-
-
-
-
-
-
+- **New-IP credential alerts can be muted per credential.** Security → Email alerts now carries a switch for each credential, next to the account-wide one. A muted credential still records every new network but never emails — made for the credential a cloud agent platform uses, whose rotating egress addresses made the notice noise by construction. Muting asks for the account password plus MFA code and sends a confirmation email the mute itself cannot suppress; turning it back on needs only a sign-in.
+- **The hub remembers 200 networks per credential** (was 20), so a cloud platform's egress pool no longer overflows the window and re-fires networks it already reported.
 
 ## 1.0.51
 
