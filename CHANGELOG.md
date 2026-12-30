@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.53
+
+- Self-hosted installations running CentricMem 1.0.53 can check their license with `centricmem license status` and renew the local token with `centricmem license refresh`. Hosted accounts keep their existing sign-in and billing settings.
+
 ## 1.0.52
 
 - **New-IP credential alerts can be muted per credential.** Security → Email alerts now carries a switch for each credential, next to the account-wide one. A muted credential still records every new network but never emails — made for the credential a cloud agent platform uses, whose rotating egress addresses made the notice noise by construction. Muting asks for the account password plus MFA code and sends a confirmation email the mute itself cannot suppress; turning it back on needs only a sign-in.
