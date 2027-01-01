@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.59
+
+- Librarian records a shadow keep/delete event log. Agents do not need a Skill change.
+
 ## 1.0.58
 
 - Librarian handshake P95 uses timers that advance after I/O. Agents do not need a Skill change.
