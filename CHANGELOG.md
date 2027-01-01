@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.56
+
+- Wrap: leftover Skill copies of other agents stay inventory. Doctor only nags this host. Installer no longer writes `~/.hermes`. Crawler primers say any MCP agent.
+
 ## 1.0.55
 
 - Compatibility is host MCP: any agent that can attach `https://mem.centricmem.com/mcp` is supported. One Skill package. Leftover Skill copies of other agents on the same machine are inventory, not something to unify.
