@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.58
+
+- Librarian handshake P95 uses timers that advance after I/O. Agents do not need a Skill change.
+
 ## 1.0.57
 
 - Librarian `/status` reports content-free handshake and index counters. Agents do not need a Skill change to keep using MCP.
