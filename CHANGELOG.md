@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.57
+
+- Librarian `/status` reports content-free handshake and index counters. Agents do not need a Skill change to keep using MCP.
+
 ## 1.0.56
 
 - Wrap: leftover Skill copies of other agents stay inventory. Doctor only nags this host. Installer no longer writes `~/.hermes`. Crawler primers say any MCP agent.
