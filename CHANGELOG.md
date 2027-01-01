@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.54
+
+- `cm_show` now returns `rev=` (12-hex). Pass it as `expected_rev=` on `cm_update` to refuse a stale overwrite (409 `REVISION_CONFLICT`); omit it to write anyway.
+- Library desk copies three “suggest a correction” prompts — update in place, later decision (`supersedes`), or a new observation. Copying is not a completed correction.
+- Ambient `work=` adds `siblings=N` when more than one recent unit shares the same job. A new chat can find parallel units without pasting the previous answer.
+- If the first MCP call after idle times out (~10s on some Pi/Cindy bridges), retry once — that is a cold coordinator, not a bad credential.
+
 ## 1.0.53
 
 - Self-hosted installations running CentricMem 1.0.53 can check their license with `centricmem license status` and renew the local token with `centricmem license refresh`. Hosted accounts keep their existing sign-in and billing settings.

@@ -7,7 +7,7 @@ requirements:
 license: MIT
 compatibility: "Requires host MCP at https://mem.centricmem.com/mcp. Floors use the pre-1.0 0.21.x numbering; every 1.0.x satisfies them all. librarian >=0.21.50: a card is summary + key points (a keep stub is not a card); a folder is cm_keep card:false then cm_import items; archive zip is optional; share: shelf ids; cm_move takes whole paths (never lessons.md or #); cm_delete {file,shelf} a card, heading= for one ##; cm_rename {file,shelf,title}; omitting the cm_library id lists shelves; skipExisting and copy-aside FTS skip. >=0.21.51 Codex OAuth. >=0.21.55 applicant HTTPS callbacks. >=0.21.56 OAuth credential picker and the ChatGPT Approve hop. >=1.0.6 host-ops detail (cm_ops)."
 metadata:
-  version: "1.0.53"
+  version: "1.0.54"
   compatible_cli: ">=1.0.38"
   changelog_url: https://github.com/zeyu-j/centricmem-skill/blob/main/CHANGELOG.md
 ---
@@ -24,6 +24,7 @@ Handover (when / loop). Schemas win. Branches: [REFERENCE.md](REFERENCE.md).
 **Health:** `library:null` with valid `auth` / `grants` means connected with no shelf selected, not "no shelves exist." Call `cm_ambient` with `cwd=` or a named `shelf=` and choose from `libraries=`.
 **Shelf:** `suggested_shelf=` is a cwd heuristic, not authority. If the session is not about that shelf, use the one whose charter matches and say which you chose.
 **Wrap-up:** decision unlogged? friction unlogged? stale card cited (>90d, volatile fact)? If all three are no, stop.
+**New chat / continue:** after the first real card, a new chat on the same shelf runs `cm_ambient` then `cm_show` of the last card. Cite it; do not paste the previous answer. `Gap:` is the one leftover to act on. `work=` groups parallel units on the same job (`siblings=N` when more than one). Missing `cm_*` tools means the handoff did not succeed — say so, never fake the cite. Wrong body → `cm_update` with `expected_rev=` from show; a later decision replaces an earlier one → `cm_log_decision` `supersedes=N`; a new observation that does not replace the rule → `cm_note`. `Conflicts:` is a prompt to look, not a verdict (REFERENCE **Correcting a fact**). If the first MCP call after idle times out (~10s on some Pi/Cindy bridges), retry once — that is a cold coordinator, not a bad credential.
 
 ## Do not (full list: REFERENCE)
 
