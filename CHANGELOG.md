@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.55
+
+- Compatibility is host MCP: any agent that can attach `https://mem.centricmem.com/mcp` is supported. One Skill package. Leftover Skill copies of other agents on the same machine are inventory, not something to unify.
+- Connect help is a protocol (shell / OAuth / Bearer), not a per-host jump table. Per-client YAML/JSON shapes live in `cm_ops`. If the first MCP call after idle times out (~10s), retry once.
+
 ## 1.0.54
 
 - `cm_show` now returns `rev=` (12-hex). Pass it as `expected_rev=` on `cm_update` to refuse a stale overwrite (409 `REVISION_CONFLICT`); omit it to write anyway.

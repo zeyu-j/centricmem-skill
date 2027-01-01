@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "skill": "1.0.54",
-  "cli": "1.0.54",
+  "skill": "1.0.55",
+  "cli": "1.0.55",
   "skills": [
     {
       "src": "skills/centricmem-agent",

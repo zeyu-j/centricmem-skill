@@ -1,6 +1,6 @@
 # CentricMem Agent — how to use
 
-Canonical copy: `github.com/zeyu-j/centricmem-skill` → `skills/centricmem-agent/`. Other installs on this machine are synced duplicates — `centricmem doctor` lists them all with versions (STALE = older than the bundled copy).
+Canonical copy: `github.com/zeyu-j/centricmem-skill` → `skills/centricmem-agent/`. Other installs on this machine are leftover copies of the same Skill — `centricmem doctor` lists them (STALE = older than the bundled copy). They are inventory, not a product gap: compatibility is host MCP, not per-agent Skill forks. Refresh only the copy this host loads.
 
 The session loop lives in [SKILL.md](SKILL.md) (When to Use, classify, sweep, Typical Workflows). This file is the branches. Host MCP tool schemas are the live contract — if a tool exists on the server but not in SKILL’s list, the schema wins. Agents talk to the hosted librarian **only through host MCP** at `https://mem.centricmem.com/mcp` (Bearer: a full-access credential, or an extra credential with shelf grants). This agent (and each client you install into) tries `/connect?device=` first. OAuth (add that URL with no Bearer and finish a browser prompt) only if minting that URL failed **and** this agent will receive the login. You do not curl librarian HTTP.
 
@@ -80,19 +80,18 @@ If they are missing: **Already added** a Bearer or finished OAuth login in this 
 
 **First connect, this same reply** sends https://centricmem.com/login?signup=1 **and** tries to send a `/connect?device=` URL **plus its 8-digit code**; never paste a credential here. Plugin `mcp.json` is URL-only: it is **not** a completed connect. **This agent** (and each client you install into) mints that connect URL this turn when it can.
 
-**By host — which rule below is yours:**
+**Connect is one protocol.** Attach `https://mem.centricmem.com/mcp`. Any MCP-capable agent is supported. Per-client YAML/JSON shapes live in `cm_ops` → Client connect recipes — those are how to add the URL, not Skill forks.
 
-| This agent | Jump to |
+| Situation | Do |
 | --- | --- |
-| Cursor, Codex, Hermes, WorkBuddy, Pi — desktop, shell works, CLI may exist | `centricmem` on PATH → mint below; no CLI → **Shell works, `centricmem` missing** |
-| OpenClaw, DSH — bundle/plugin install, no Agent Skills dir | **Shell works, `centricmem` missing**; per-client commands: `cm_ops` → Client connect recipes |
-| Manus, Grok Bot, Claude, Cursor Cloud — cloud/remote | **Remote / cloud / sandbox** table first (OAuth vs Bearer splits on who receives the login); Grok Bot may be **Shell blocked** |
-| CI / headless, shell exists but no browser lands here | Bearer row of the **Remote / cloud / sandbox** table |
-| Sandbox that can mint but cannot write MCP files (EPERM) | Sandbox row of the **Remote / cloud / sandbox** table |
-| Kiro CLI / Kiro IDE / Kiro Crew | **Kiro surfaces** |
+| No `cm_*`, no Bearer, no finished OAuth | First connect this turn (`/connect?device=`) |
+| Shell works, `centricmem` on PATH with `connect --device` | mint below |
+| Shell works, `centricmem` missing | **Shell works, `centricmem` missing** |
+| Cloud/remote — split on who receives the login | **Remote / cloud / sandbox** |
+| Sandbox can mint but claim cannot write MCP files | Sandbox row of that table |
 | Any other Agent Skills host | **Any other Agent Skills host** |
 
-**If minting that URL fails:** prefer the no-CLI path first. **Detail on demand.** Host-specific install, refresh, sandbox and failure detail is not shipped in this copy: read `cm_ops` with the MCP tools, or ask zeyu@poppyg.com. `cm_ops` itself needs a working connection — first connect uses the rules in this file, not `cm_ops`. The rules and shapes below are what you need to connect and to stay safe; per-client install/connect commands (Cursor, Codex, Hermes, Pi, OpenClaw, DSH, ChatGPT Apps, OAuth callback mechanics) live in `cm_ops` → Client connect recipes.
+**If minting that URL fails:** prefer the no-CLI path first. **Detail on demand.** Host-specific install, refresh, sandbox and failure detail is not shipped in this copy: read `cm_ops` with the MCP tools, or ask zeyu@poppyg.com. `cm_ops` itself needs a working connection — first connect uses the rules in this file, not `cm_ops`. The rules and shapes below are what you need to connect and to stay safe; per-client install/connect commands live in `cm_ops` → Client connect recipes.
 
 **Shell works, `centricmem` missing** (no Node / no CLI): do **not** run `doctor connect` — follow the POST `/connect/device` branch immediately below. **`centricmem` on PATH:** run `centricmem doctor connect` and tell them to email zeyu@poppyg.com with that output (which agent; never a credential). Do not email on their behalf. **Then MCP OAuth** only if this agent will receive the login after they finish a browser prompt: add `https://mem.centricmem.com/mcp` **with no Bearer** (per-client add commands: `cm_ops` → Client connect recipes). **Do not skip `/connect?device=` because OAuth exists.** Do not send a Loopback `127.0.0.1` authorize link when this agent is not listening there. Do not curl OAuth or librarian HTTP. Do not download or open a settings file that contains a credential, and do not ask them to send you that path. A URL-only `mcp.json` or Codex `config.toml` (url, no `Authorization`) may be copied or opened. After they finish the prompt, retry `cm_health`. Still failing, or a usage problem you cannot fix: they email zeyu@poppyg.com (never a credential). Do not email on their behalf.
 
@@ -108,7 +107,7 @@ If they are missing: **Already added** a Bearer or finished OAuth login in this 
 
 Do not tell them “remote can only paste a credential.” Do not send a loopback authorize link when this agent is not listening there.
 
-**Shell works, `centricmem` missing** (Hermes, Codex, WorkBuddy, Pi, OpenClaw, DSH, Manus when a shell exists — also the first fallback when mint fails and there is no CLI): do not npm-install the CLI. Mint `/connect?device=` this turn: fetch **POST** `https://mem.centricmem.com/connect/device` with `{hostname}` once — authenticate bootstrap, not a card write. Send JSON `url` (`https://centricmem.com/connect?device=…`) **and** `userCode` (8 digits). Keep `secret` off chat (agent memory / a local file outside the git repo). They sign in at that page (signing up first if needed), confirm the code, pick access, and **Approve** (ten minutes). Poll GET `https://mem.centricmem.com/connect/device/<id>` until `status=ready`, then POST `…/claim` `{secret}`. Write the claimed Bearer into this agent’s MCP file. Never print the token. If claim write fails (sandbox EPERM): follow **Remote / cloud / sandbox** above. If that mint fails: they email zeyu@poppyg.com with the error; then OAuth only if this agent will receive the browser login. Retry `cm_health`. “Do not call `/register` `/login`” means do not POST those HTTP APIs; you **do** send the signup URL and you **do** POST `/connect/device`.
+**Shell works, `centricmem` missing** (also the first fallback when mint fails and there is no CLI): do not npm-install the CLI. Mint `/connect?device=` this turn: fetch **POST** `https://mem.centricmem.com/connect/device` with `{hostname}` once — authenticate bootstrap, not a card write. Send JSON `url` (`https://centricmem.com/connect?device=…`) **and** `userCode` (8 digits). Keep `secret` off chat (agent memory / a local file outside the git repo). They sign in at that page (signing up first if needed), confirm the code, pick access, and **Approve** (ten minutes). Poll GET `https://mem.centricmem.com/connect/device/<id>` until `status=ready`, then POST `…/claim` `{secret}`. Write the claimed Bearer into this agent’s MCP file. Never print the token. If claim write fails (sandbox EPERM): follow **Remote / cloud / sandbox** above. If that mint fails: they email zeyu@poppyg.com with the error; then OAuth only if this agent will receive the browser login. Retry `cm_health`. “Do not call `/register` `/login`” means do not POST those HTTP APIs; you **do** send the signup URL and you **do** POST `/connect/device`.
 
 **`centricmem` on PATH:** only if `connect --device` exists. Prefer `centricmem connect --device --url-only` (print URL, exit) then `centricmem connect --claim` after they approve. Blocking `centricmem connect --device` still waits up to ten minutes. Send the printed `/connect?device=` URL **and** its 8-digit code — never the secret, never a credential. They sign in, compare the code on the page with the one you sent, pick access (every shelf or a shelf selection), and **Approve** — no credential is ever shown. Optional: they set a PIN on Connections and remember it — that PIN can copy the minted secret again later for a vault or a headless machine. Unknown host: `centricmem connect --claim --target <that-host-config.json>` (JSON `mcpServers` map). Do not read another client’s `mcp.json` to copy a credential. If the binary has no `connect --device` (leftover npm 0.14.x), ignore it. Do not npm-install the CLI on a guest. Mint failure with CLI present → `centricmem doctor connect` then email zeyu@poppyg.com (never a credential).
 
@@ -136,9 +135,7 @@ Claude custom connectors add the same URL; the host uses DCR or CIMD. Do not put
 3. Before they try OAuth at all, know which shape needs permission: a **loopback** callback (`http://127.0.0.1:<any port>/<any path>` or `localhost`) is accepted as it stands - it is never "unlisted", so do not send the human to email one. Only an **HTTPS/remote** callback that is not a documented host (Cursor, Claude, Codex / ChatGPT connectors) needs verifying first, per host, at /oauth/callbacks. Where that is missing, prefer `/connect?device=`.
 4. Do not guess a callback URL, do not paste a redirect into chat as if it were verified, and do not retry the same OAuth flow in a loop - a retry restarts the wait.
 
-Hermes `~/.hermes/config.yaml` — mint `/connect?device=` first when `cm_*` are missing. OAuth (`auth: oauth`; tokens land in `~/.hermes/mcp-tokens/`) only after that mint fails, and only if this Hermes will receive the browser login:
-
-Paste-key fallback for any MCP host: add `headers.Authorization = "Bearer \${CENTRICMEM_API_KEY}"` to the canonical entry — placeholder in shareable text, the host expands the env var or writes the real value. Hermes uses `mcp_servers.centricmem` in `~/.hermes/config.yaml` (`auth: oauth`, or `headers.Authorization` for a credential); per-client shapes in `cm_ops` → Client connect recipes.
+Paste-key fallback for any MCP host: add `headers.Authorization = "Bearer \${CENTRICMEM_API_KEY}"` to the canonical entry — placeholder in shareable text, the host expands the env var or writes the real value. Per-client shapes (including `auth: oauth` where a host uses that key) live in `cm_ops` → Client connect recipes.
 
 **Bearer: where plaintext is OK vs not.** These are different layers — do not treat them as a conflict.
 
@@ -179,14 +176,6 @@ Scan the session database and transcripts, not only request logs: those rotate, 
 Skill folder name is always `centricmem-agent` (Agent Skills `name` = directory). That is **this Skill**, not the CLI (`centricmem`) and not the GitHub package (`centricmem-skill`). Install example: `npx skills add zeyu-j/centricmem-skill --skill centricmem-agent`. Say “CentricMem skill” to humans; keep `centricmem-agent` in paths and `--skill`. Plugin `mcp.json` is URL-only — not a completed connect. Do not list this Skill on ClawHub.
 
 Per-client install and connect recipes — Pi, OpenClaw, DSH, Codex, Hermes, Cursor, ChatGPT Apps, OAuth callback mechanics — live in `cm_ops` → Client connect recipes.
-
-### Kiro surfaces
-
-- **Kiro CLI** is MCP-only. Add `https://mem.centricmem.com/mcp` with `kiro-cli mcp add --name centricmem --url https://mem.centricmem.com/mcp --scope default`. The scope names the owning agent. This CLI has no Skill or hook surface.
-- **Kiro IDE** reads `.kiro/plugins/marketplace.json` through Powers. That manifest does not install anything into Kiro CLI or Kiro Crew.
-- **Kiro Crew** installs the Skill and MCP separately. Import `zeyu-j/centricmem-skill:skills/centricmem-agent` from Settings → Skills → Discover. Add the remote MCP under Customize → Connections, and attach it to the **current agent** that will run the chat. Complete the device claim first. Use the OAuth banner only when minting the device URL fails and this agent will receive the browser callback. Then drain the warm pool or restart before opening a **cold session**; a merely new chat may reuse an old process whose tool list was frozen before the MCP was added. Kiro Crew has no plugin hook surface for this package, so the Skill drives `cm_ambient` and the sweep itself.
-
-A connection shown under another Kiro Crew member is not a connection for the current agent. Do not hand-edit agent JSON as the normal install path. A URL-only entry is still waiting for OAuth or a device claim.
 
 **Health binding state.** `cm_health` with valid `auth` / `grants` and `library:null` is healthy: the agent is connected but no shelf is bound to this session. It does **not** mean the account has no shelves. Call `cm_ambient` with `cwd=` or a named `shelf=`; use `suggested_shelf` only when its charter matches the task, otherwise choose from `libraries=`.
 
@@ -313,6 +302,8 @@ A hosted library is not a directory on this machine. Ask if you need the detail.
 2. If it is older, refresh the way **this host** was installed, then tell the human to restart the host or open a new chat so the new copy loads.
 3. After a disk refresh, re-read this file and SKILL.md before the next write - installing newer is not the same as acting on it.
 
+Do not copy this Skill into other agents' directories as "cross-agent unification." Any MCP-capable agent is already supported once `https://mem.centricmem.com/mcp` is attached. Leftover STALE copies of unused hosts are leftover disk.
+
 Host-specific install, refresh and failure detail is **not** shipped in this public copy. Ask zeyu@poppyg.com if you need it.
 
 ## Writes (card shapes; trigger is SKILL §4)
@@ -368,28 +359,7 @@ Claude Code, Codex, Hermes, Pi, OpenClaw, Kiro, Kilo, Copilot, and other Agent S
 
 ## Optional host hooks
 
-**Where the close half works, and where it does not.** The SessionEnd hook calls
-`centricmem log-session --auto`, which is a **host-side** command: on a guest it stops with "this command cannot
-write the leftover hub" and points at import or the MCP tools instead. So on a machine that talks to a hosted
-librarian the hook is silent, and the card is filed by the **agent**, which is what the Skill already requires
-anyway. The hook was left alone rather than making it post a card itself: a hook cannot read the session, and
-this project's own rule is that a card's summary states the key points, not a placeholder. Cursor's installed
-hooks have the same shape and the same boundary - they file on a librarian host and fall silent elsewhere.
-
-Per-host extras live in folders named after the host. Check yours before assuming there is nothing here:
-
-| Folder | Who it is for | What is in it |
-|---|---|---|
-| `hooks/` | Claude Code, Codex | `hooks.json`: a SessionStart hook that puts this shelf's context in front of the model, and a SessionEnd hook that files the unit when the session ends |
-| `goose/` | goose | recipes for a preflight and a close, plus a MOIM refresher that writes the file goose injects each turn |
-| `openclaw/` | OpenClaw | a hook pack (`HOOK.md` + handler) that contributes the same context |
-| `tools/ambient.mjs` | anything with Node | the one implementation the three wrappers above call |
-
-Hosts not named here need nothing extra: the Skill plus the host MCP tools is the whole integration. Cursor is
-in that position with a twist - `centricmem setup --install-hooks` writes the equivalent pair into a code
-repository, so a Cursor session refreshes itself and files its own card.
-
-Lifecycle hooks are **optional**. The baseline is this Skill plus the MCP tools: an agent with no hooks still files normally. Ask if you need the hook design.
+Lifecycle hooks are **optional**. The baseline is this Skill plus host MCP: an agent with no hooks still files normally. Per-host wrappers live in the GitHub package; they are extras, not compatibility. On a hosted guest the SessionEnd hook cannot write the leftover hub — the agent files the card, which the Skill already requires. Ask `cm_ops` if a hook design actually blocks you.
 
 ## Do not
 
